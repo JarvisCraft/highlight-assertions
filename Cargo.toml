@@ -10,6 +10,7 @@ keywords = ["incremental", "parsing"]
 categories = ["api-bindings", "parsing", "text-editors"]
 repository = "https://github.com/theHamsta/highlight-assertions"
 homepage = "https://github.com/theHamsta/highlight-assertions"
+rust-version = "1.91.0"
 
 [dependencies]
 tree-sitter = "0.20.9"

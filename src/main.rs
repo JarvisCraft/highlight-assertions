@@ -1,4 +1,3 @@
-#![feature(path_file_prefix)]
 #![allow(unused_unsafe)]
 
 mod parse_assertions;
