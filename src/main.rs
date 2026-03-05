@@ -13,17 +13,15 @@ unsafe fn load_language(
     parser_file: &Path,
 ) -> anyhow::Result<(Language, Box<libloading::Library>)> {
     let lang_name = parser_file.file_prefix();
+    let symbol = format!(
+        "tree_sitter_{}",
+        lang_name
+            .ok_or_else(|| anyhow::anyhow!("Failed to get file_prefix!"))?
+            .to_string_lossy()
+    );
     unsafe {
         let lib = Box::new(libloading::Library::new(&*parser_file.to_string_lossy())?);
-        let func: libloading::Symbol<unsafe extern "C" fn() -> Language> = lib.get(
-            format!(
-                "tree_sitter_{}",
-                lang_name
-                    .ok_or_else(|| anyhow::anyhow!("Failed to get file_prefix!"))?
-                    .to_string_lossy()
-            )
-            .as_ref(),
-        )?;
+        let func: libloading::Symbol<unsafe extern "C" fn() -> Language> = lib.get(symbol)?;
         Ok((func(), lib))
     }
 }
@@ -52,11 +50,11 @@ fn main() -> anyhow::Result<()> {
     let args = Args::parse();
     let (language, _lib) = unsafe { load_language(&args.parser_file)? };
     let mut parser = tree_sitter::Parser::new();
-    parser.set_language(language)?;
+    parser.set_language(&language)?;
 
     let assertions = parse_position_comments(
         &mut parser,
-        language,
+        &language,
         std::fs::read_to_string(args.source_file)?.as_ref(),
         &args.comment_node,
     )?;

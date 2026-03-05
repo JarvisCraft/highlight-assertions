@@ -32,7 +32,7 @@ pub struct Assertion {
 /// pairs.
 pub fn parse_position_comments(
     parser: &mut Parser,
-    language: Language,
+    language: &Language,
     source: &[u8],
     comment_node: &str,
 ) -> Result<Vec<Assertion>> {
