@@ -1,5 +1,5 @@
 VERSION 0.6
-FROM rustlang/rust:nightly-buster-slim
+FROM rust:slim-bullseye
 WORKDIR /rustexample
 
 all:
